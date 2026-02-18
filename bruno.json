@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "CASHUB_API_DEMO",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

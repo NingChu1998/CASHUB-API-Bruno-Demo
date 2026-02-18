@@ -1,0 +1,33 @@
+meta {
+  name: Get Access Token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/tenant/v3/token
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "appid": "{{app_id}}",
+    "secret": "{{app_secret}}"
+  }
+}
+
+script:post-response {
+  const token = res.getBody().data.access_token;
+  const tenant_id = res.getBody().data.tenant_id;
+  
+  if (token) {
+    bru.setVar("access_token", token);
+    bru.setVar("tenant_id", tenant_id)
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

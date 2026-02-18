@@ -1,0 +1,25 @@
+meta {
+  name: Get Merchant Info
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/tenant/v3/merchants/{{demo_merchant_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Access-Token: {{access_token}}
+}
+
+vars:pre-request {
+  merchant_id: b765fef4-bcb1-4fca-bfa3-f476d4356806
+  demo_merchant_id: a5f401c1-ee69-426f-a4c5-2b696878fe94
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

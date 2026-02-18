@@ -1,0 +1,24 @@
+meta {
+  name: Get Merchant App Parameter List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/tenant/v3/merchants/{{merchant_id}}/app-prms
+  body: none
+  auth: inherit
+}
+
+headers {
+  Access-Token: {{access_token}}
+}
+
+vars:pre-request {
+  merchant_id: a5f401c1-ee69-426f-a4c5-2b696878fe94
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

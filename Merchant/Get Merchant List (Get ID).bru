@@ -1,0 +1,28 @@
+meta {
+  name: Get Merchant List (Get ID)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/tenant/v3/tenants/{{tenant_id}}/merchants?name=Julie_Test
+  body: json
+  auth: none
+}
+
+params:query {
+  name: Julie_Test
+}
+
+headers {
+  Access-Token: {{access_token}}
+}
+
+vars:pre-request {
+  tenant_id: fd57ee3f-90a0-4196-91a3-f0cd1148a468
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

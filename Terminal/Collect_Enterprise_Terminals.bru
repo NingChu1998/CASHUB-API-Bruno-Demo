@@ -1,0 +1,52 @@
+meta {
+  name: Collect_Enterprise_Terminals
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/tenant/v3/tenants/{{tenant_id}}/simple-terminals
+  body: none
+  auth: inherit
+}
+
+headers {
+  Access-Token: {{access_token}}
+}
+
+script:post-response {
+  // 1. Parse the API response body
+  const terminals = res.getBody().data;
+  
+  if (terminals && Array.isArray(terminals)) {
+    // 2. Initialize CSV headers (includes fields based on your response sample)
+    let csvContent = "terminal_id,terminal_name,hardware_sn,merchant_name\n";
+    
+    // 3. Iterate through all devices and populate rows
+    terminals.forEach(item => {
+      // Wrap strings in double quotes to prevent CSV formatting issues caused by commas in names
+      const id = item.terminal_id || "";
+      const name = `"${item.terminal_name || ""}"`;
+      const sn = item.hardware_sn || "";
+      const mName = `"${item.merchant_name || ""}"`;
+      
+      csvContent += `${id},${name},${sn},${mName}\n`;
+    });
+  
+    // 4. Save to a Bruno collection variable for use in the Runner
+    bru.setVar("enterprise_terminal_list", csvContent);
+    
+    // 5. Output to the Bruno Console (Ctrl+Alt+C) for easy copy-pasting
+    console.log(`--- Successfully collected ${terminals.length} Terminals ---`);
+    console.log("Copy the content below and save it as 'terminals.csv':");
+    console.log(csvContent);
+    console.log("----------------------------------------------------------");
+  } else {
+    console.error("Failed to retrieve data. Please verify if the API response contains a 'data' array.");
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

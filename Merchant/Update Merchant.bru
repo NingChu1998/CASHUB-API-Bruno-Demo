@@ -1,0 +1,30 @@
+meta {
+  name: Update Merchant
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{base_url}}/tenant/v3/merchants/{{merchant_id}}
+  body: json
+  auth: none
+}
+
+headers {
+  Access-Token: {{access_token}}
+}
+
+body:json {
+  {
+    "telephone": "123456789"
+  }
+}
+
+vars:pre-request {
+  merchant_id: b765fef4-bcb1-4fca-bfa3-f476d4356806
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
